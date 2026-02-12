@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axiom — Modern Analytics Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .headline {
+      font-size: clamp(2.5rem, 8vw, 6.5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+    .stagger-6 { transition-delay: 0.6s; }
+
+    .nav-link {
+      position: relative;
+      transition: opacity 0.2s;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #3B82F6;
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: #000;
+      color: #fff;
+      padding: 0.875rem 2rem;
+      border-radius: 0;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: 0.01em;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 2px solid #000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: #3B82F6;
+      transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: -1;
+    }
+
+    .btn-primary:hover::before {
+      left: 0;
+    }
+
+    .btn-primary:hover {
+      border-color: #3B82F6;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #000;
+      padding: 0.875rem 2rem;
+      border-radius: 0;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: 0.01em;
+      border: 2px solid #000;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-secondary:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .feature-card {
+      border: 2px solid #000;
+      padding: 2.5rem 2rem;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      background: #fff;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: #000;
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 0;
+    }
+
+    .feature-card:hover::before {
+      width: 100%;
+    }
+
+    .feature-card:hover {
+      color: #fff;
+    }
+
+    .feature-card:hover .feature-icon {
+      color: #3B82F6;
+    }
+
+    .feature-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pricing-card {
+      border: 2px solid #E5E7EB;
+      padding: 3rem 2.5rem;
+      background: #fff;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pricing-card:hover {
+      border-color: #000;
+      transform: translateY(-8px);
+    }
+
+    .pricing-card.featured {
+      border: 3px solid #000;
+      background: #000;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .pricing-card.featured:hover {
+      transform: scale(1.05) translateY(-8px);
+    }
+
+    .pricing-card.featured .price {
+      color: #3B82F6;
+    }
+
+    .faq-item {
+      border-bottom: 2px solid #E5E7EB;
+      transition: border-color 0.3s;
+    }
+
+    .faq-item:hover {
+      border-color: #000;
+    }
+
+    .faq-question {
+      cursor: pointer;
+      padding: 1.75rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 1.125rem;
+      transition: color 0.3s;
+    }
+
+    .faq-question:hover {
+      color: #3B82F6;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                  padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 0;
+    }
+
+    .faq-answer.active {
+      max-height: 500px;
+      padding-bottom: 1.75rem;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      font-size: 1.5rem;
+      font-weight: 300;
+    }
+
+    .faq-icon.active {
+      transform: rotate(45deg);
+    }
+
+    .testimonial-card {
+      border: 2px solid #000;
+      padding: 2.5rem;
+      background: #F9FAFB;
+      height: 100%;
+    }
+
+    .diagonal-section {
+      position: relative;
+      padding: 8rem 0;
+      background: #F9FAFB;
+      margin: 6rem 0;
+    }
+
+    .diagonal-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #000;
+      transform: skewY(-1deg);
+      transform-origin: left;
+    }
+
+    .accent-line {
+      width: 80px;
+      height: 4px;
+      background: #3B82F6;
+      margin-bottom: 1.5rem;
+    }
+
+    .number-display {
+      font-family: 'Archivo', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #3B82F6;
+    }
+
+    @media (max-width: 768px) {
+      .pricing-card.featured {
+        transform: scale(1);
+      }
+      
+      .diagonal-section {
+        padding: 4rem 0;
+        margin: 3rem 0;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+  
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 bg-white border-b-2 border-black z-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <div class="flex items-center">
+          <div class="text-2xl font-black tracking-tight">AXIOM</div>
+        </div>
+        
+        <div class="hidden md:flex items-center space-x-10">
+          <a href="#features" class="nav-link text-sm font-medium">Features</a>
+          <a href="#pricing" class="nav-link text-sm font-medium">Pricing</a>
+          <a href="#testimonials" class="nav-link text-sm font-medium">Testimonials</a>
+          <a href="#faq" class="nav-link text-sm font-medium">FAQ</a>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <button class="hidden md:block text-sm font-medium hover:opacity-70 transition-opacity">Sign In</button>
+          <button class="btn-primary">Get Started</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-40 pb-24 px-6 lg:px-8 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="fade-in stagger-1">
+            <div class="accent-line"></div>
+          </div>
+          <h1 class="headline mb-6 fade-in stagger-2">
+            Analytics that<br/>
+            <span class="italic" style="color: #3B82F6;">actually</span> matter
+          </h1>
+          <p class="text-xl text-gray-600 mb-8 max-w-lg leading-relaxed font-light fade-in stagger-3">
+            Stop drowning in data. Axiom surfaces insights that drive revenue, not vanity metrics. Built for teams who ship.
+          </p>
+          <div class="flex flex-wrap gap-4 fade-in stagger-4">
+            <button class="btn-primary">Start Free Trial</button>
+            <button class="btn-secondary">View Demo</button>
+          </div>
+          
+          <div class="mt-16 grid grid-cols-3 gap-8 fade-in stagger-5">
+            <div>
+              <div class="number-display">99.9%</div>
+              <div class="text-sm text-gray-500 font-medium mt-1">Uptime</div>
+            </div>
+            <div>
+              <div class="number-display">2.4s</div>
+              <div class="text-sm text-gray-500 font-medium mt-1">Avg Query</div>
+            </div>
+            <div>
+              <div class="number-display">50K+</div>
+              <div class="text-sm text-gray-500 font-medium mt-1">Users</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative fade-in stagger-6">
+          <div class="aspect-square bg-black relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-transparent"></div>
+            <div class="absolute top-8 right-8 w-2/3 h-2/3 border-4 border-white/20"></div>
+            <div class="absolute bottom-8 left-8 w-1/2 h-1/2 bg-blue-500"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+              <svg class="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-24 px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-20 fade-in">
+        <div class="accent-line"></div>
+        <h2 class="text-5xl lg:text-6xl font-black mb-6">Built for speed.<br/>Designed for clarity.</h2>
+        <p class="text-xl text-gray-600 font-light">Real-time analytics without the complexity. Ship insights, not dashboards.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-0">
+        <div class="feature-card fade-in stagger-1">
+          <div class="feature-icon text-4xl mb-6 transition-colors" style="color: #3B82F6;">⚡</div>
+          <h3 class="text-2xl font-bold mb-4">Real-time Sync</h3>
+          <p class="text-gray-600 leading-relaxed">Data updates instantly. No delays, no batch processing. See what's happening now, not 5 minutes ago.</p>
+        </div>
+
+        <div class="feature-card fade-in stagger-2">
+          <div class="feature-icon text-4xl mb-6 transition-colors" style="color: #3B82F6;">🎯</div>
+          <h3 class="text-2xl font-bold mb-4">Smart Filters</h3>
+          <p class="text-gray-600 leading-relaxed">AI-powered segmentation that actually works. Find your power users in seconds, not hours.</p>
+        </div>
+
+        <div class="feature-card fade-in stagger-3">
+          <div class="feature-icon text-4xl mb-6 transition-colors" style="color: #3B82F6;">🔒</div>
+          <h3 class="text-2xl font-bold mb-4">Enterprise Security</h3>
+          <p class="text-gray-600 leading-relaxed">SOC 2 compliant, GDPR ready. Your data stays yours. Zero third-party access, ever.</p>
+        </div>
+
+        <div class="feature-card fade-in stagger-4">
+          <div class="feature-icon text-4xl mb-6 transition-colors" style="color: #3B82F6;">📊</div>
+          <h3 class="text-2xl font-bold mb-4">Custom Dashboards</h3>
+          <p class="text-gray-600 leading-relaxed">Drag, drop, ship. Build dashboards that your team will actually use. No SQL required.</p>
+        </div>
+
+        <div class="feature-card fade-in stagger-5">
+          <div class="feature-icon text-4xl mb-6 transition-colors" style="color: #3B82F6;">🔗</div>
+          <h3 class="text-2xl font-bold mb-4">API-First</h3>
+          <p class="text-gray-600 leading-relaxed">Integrate anywhere. REST, GraphQL, webhooks. We play nice with your existing stack.</p>
+        </div>
+
+        <div class="feature-card fade-in stagger-6">
+          <div class="feature-icon text-4xl mb-6 transition-colors" style="color: #3B82F6;">🌐</div>
+          <h3 class="text-2xl font-bold mb-4">Global CDN</h3>
+          <p class="text-gray-600 leading-relaxed">Sub-100ms queries worldwide. Edge-optimized infrastructure that scales with you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diagonal Section -->
+  <div class="diagonal-section">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1">
+          <div class="bg-black p-12 relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500 -translate-y-6 translate-x-6"></div>
+            <blockquote class="text-2xl font-light text-white leading-relaxed relative z-10">
+              "Axiom replaced three tools and saved us $40K annually. The ROI was immediate."
+            </blockquote>
+            <div class="mt-8 text-gray-400 relative z-10">
+              <div class="font-semibold text-white">Sarah Chen</div>
+              <div class="text-sm">VP of Engineering, Acme Corp</div>
+            </div>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2 fade-in">
+          <div class="accent-line"></div>
+          <h2 class="text-4xl lg:text-5xl font-black mb-6">Trusted by teams shipping at scale</h2>
+          <p class="text-xl text-gray-600 font-light leading-relaxed">
+            From startups to enterprises, Axiom powers analytics for teams who can't afford downtime or complexity.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-24 px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-20 fade-in">
+        <div class="accent-line mx-auto"></div>
+        <h2 class="text-5xl lg:text-6xl font-black mb-6">Pricing that scales<br/>with your ambition</h2>
+        <p class="text-xl text-gray-600 font-light">Start free. Upgrade when you're ready. Cancel anytime.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <!-- Starter -->
+        <div class="pricing-card fade-in stagger-1">
+          <div class="mb-8">
+            <h3 class="text-2xl font-bold mb-2">Starter</h3>
+            <p class="text-gray-500 text-sm">For side projects</p>
+          </div>
+          <div class="mb-8">
+            <div class="price text-5xl font-black mb-2">$0</div>
+            <div class="text-gray-500 text-sm">Forever free</div>
+          </div>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>Up to 10K events/month</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>1 team member</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>7-day data retention</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>Community support</span>
+            </li>
+          </ul>
+          <button class="btn-secondary w-full">Get Started</button>
+        </div>
+
+        <!-- Pro (Featured) -->
+        <div class="pricing-card featured fade-in stagger-2">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-500 text-white px-6 py-1 text-sm font-bold">
+            MOST POPULAR
+          </div>
+          <div class="mb-8">
+            <h3 class="text-2xl font-bold mb-2">Pro</h3>
+            <p class="text-gray-400 text-sm">For growing teams</p>
+          </div>
+          <div class="mb-8">
+            <div class="price text-5xl font-black mb-2">$49</div>
+            <div class="text-gray-400 text-sm">per month</div>
+          </div>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>Up to 1M events/month</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>10 team members</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>90-day data retention</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>Priority support</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>Custom dashboards</span>
+            </li>
+          </ul>
+          <button class="btn-primary w-full bg-blue-500 border-blue-500">Start Free Trial</button>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card fade-in stagger-3">
+          <div class="mb-8">
+            <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+            <p class="text-gray-500 text-sm">For scale</p>
+          </div>
+          <div class="mb-8">
+            <div class="price text-5xl font-black mb-2">Custom</div>
+            <div class="text-gray-500 text-sm">Volume pricing</div>
+          </div>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>Unlimited events</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>Unlimited team members</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>Custom data retention</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>24/7 dedicated support</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mr-3 text-blue-500 font-bold">✓</span>
+              <span>SSO & advanced security</span>
+            </li>
+          </ul>
+          <button class="btn-secondary w-full">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-24 px-6 lg:px-8 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-20 fade-in">
+        <div class="accent-line"></div>
+        <h2 class="text-5xl lg:text-6xl font-black mb-6">Loved by builders</h2>
+        <p class="text-xl text-gray-600 font-light">See what teams are saying about Axiom</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="testimonial-card fade-in stagger-1">
+          <div class="mb-6">
+            <div class="flex mb-2">
+              <span class="text-blue-500 text-xl">★★★★★</span>
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              "Switched from Amplitude and never looked back. The speed difference is unreal. Our team actually uses this daily."
+            </p>
+          </div>
+          <div class="flex items-center">
+            <div class="w-12 h-12 bg-black text-white flex items-center justify-center font-bold text-lg mr-4">
+              MK
+            </div>
+            <div>
+              <div class="font-semibold">Marcus Kim</div>
+              <div class="text-sm text-gray-500">Product Lead, Stripe</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in stagger-2">
+          <div class="mb-6">
+            <div class="flex mb-2">
+              <span class="text-blue-500 text-xl">★★★★★</span>
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              "Finally, analytics that doesn't require a PhD to use. Set up in 10 minutes, got value in 15."
+            </p>
+          </div>
+          <div class="flex items-center">
+            <div class="w-12 h-12 bg-black text-white flex items-center justify-center font-bold text-lg mr-4">
+              LP
+            </div>
+            <div>
+              <div class="font-semibold">Lisa Park</div>
+              <div class="text-sm text-gray-500">Founder, Telescope</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in stagger-3">
+          <div class="mb-6">
+            <div class="flex mb-2">
+              <span class="text-blue-500 text-xl">★★★★★</span>
+            </div>
+            <p class="text-gray-700 leading-relaxed">
+              "The API is a dream. Clean docs, predictable responses, and it just works. More tools should be like this."
+            </p>
+          </div>
+          <div class="flex items-center">
+            <div class="w-12 h-12 bg-black text-white flex items-center justify-center font-bold text-lg mr-4">
+              JR
+            </div>
+            <div>
+              <div class="font-semibold">Jordan Reed</div>
+              <div class="text-sm text-gray-500">CTO, Basecamp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 px-6 lg:px-8 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-20 fade-in">
+        <div class="accent-line"></div>
+        <h2 class="text-5xl lg:text-6xl font-black mb-6">Questions?<br/>We've got answers.</h2>
+      </div>
+
+      <div class="space-y-0">
+        <div class="faq-item fade-in stagger-1">
+          <div class="faq-question">
+            <span>How fast is "real-time"?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed">
+              Sub-second. Events are processed and available in your dashboard within 500ms on average. No batch processing, no delays.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in stagger-2">
+          <div class="faq-question">
+            <span>Can I migrate from Mixpanel/Amplitude?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed">
+              Yes. We offer free migration support for Pro and Enterprise plans. Our team will help you move your historical data and set up tracking in under a week.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in stagger-3">
+          <div class="faq-question">
+            <span>What about data privacy and compliance?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed">
+              We're SOC 2 Type II certified and GDPR compliant. Your data is encrypted at rest and in transit. We never sell or share your data with third parties.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in stagger-4">
+          <div class="faq-question">
+            <span>Do you offer custom integrations?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed">
+              Yes. Enterprise customers get access to our integration team. We've built custom connectors for Salesforce, HubSpot, Snowflake, and more.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in stagger-5">
+          <div class="faq-question">
+            <span>What if I exceed my plan limits?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed">
+              We'll notify you before you hit your limit. You can upgrade anytime or purchase additional event capacity. We never cut off your access mid-month.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-in stagger-6">
+          <div class="faq-question">
+            <span>Is there a free trial?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="text-gray-600 leading-relaxed">
+              The Starter plan is free forever. Pro and Enterprise plans come with a 14-day free trial. No credit card required.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 px-6 lg:px-8 bg-black text-white">
+    <div class="max-w-4xl mx-auto text-center fade-in">
+      <h2 class="text-5xl lg:text-6xl font-black mb-8">
+        Ready to ship<br/>
+        <span style="color: #3B82F6;">better analytics?</span>
+      </h2>
+      <p class="text-xl text-gray-400 mb-12 font-light max-w-2xl mx-auto">
+        Join 50,000+ teams using Axiom to make faster, data-driven decisions.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <button class="btn-primary bg-white text-black border-white hover:bg-blue-500 hover:text-white hover:border-blue-500">
+          Start Free Trial
+        </button>
+        <button class="btn-secondary border-white text-white hover:bg-white hover:text-black">
+          Schedule Demo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t-2 border-black py-16 px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-5 gap-12 mb-16">
+        <div class="md:col-span-2">
+          <div class="text-3xl font-black mb-4">AXIOM</div>
+          <p class="text-gray-600 leading-relaxed max-w-sm">
+            Modern analytics for modern teams. Built with speed, designed for clarity.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold mb-4">Product</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">Features</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">Pricing</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">Security</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">Roadmap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold mb-4">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">About</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">Blog</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">Careers</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold mb-4">Resources</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">Documentation</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">API Reference</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">Support</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-black transition-colors">Status</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t-2 border-gray-200 flex flex-col md:flex-row justify-between items-center">
+        <div class="text-gray-600 text-sm mb-4 md:mb-0">
+          © 2024 Axiom Analytics. All rights reserved.
+        </div>
+        <div class="flex space-x-8 text-sm">
+          <a href="#" class="text-gray-600 hover:text-black transition-colors">Privacy</a>
+          <a href="#" class="text-gray-600 hover:text-black transition-colors">Terms</a>
+          <a href="#" class="text-gray-600 hover:text-black transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const answer = question.nextElementSibling;
+        const icon = question.querySelector('.faq-icon');
+        
+        // Toggle active state
+        answer.classList.toggle('active');
+        icon.classList.toggle('active');
+      });
+    });
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 100;
+          const targetPosition = target.offsetTop - offset;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Initial visibility for hero elements
+    setTimeout(() => {
+      document.querySelectorAll('.fade-in').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          el.classList.add('visible');
+        }
+      });
+    }, 100);
+  </script>
+</body>
+</html>
